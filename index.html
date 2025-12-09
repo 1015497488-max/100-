@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我们的100天纪念</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: black;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .center-text {
+            position: absolute;
+            top: 35%;
+            width: 100%;
+            text-align: center;
+            color: #ffb6c1;
+            font-size: 32px;
+            font-weight: 600;
+            text-shadow: 0 0 15px #ff4d6d;
+            white-space: pre-line;
+        }
+
+        .day {
+            font-size: 50px;
+            font-weight: bold;
+            color: #ffdde1;
+            text-shadow: 0 0 20px #ff7ca8;
+        }
+
+        /* 飘落爱心 */
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: pink;
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 背景音乐 -->
+<audio id="bgm" src="yueyangdianhua.mp3" autoplay loop></audio>
+
+<script>
+    // 应对浏览器自动播放限制：点击后启动音乐
+    document.addEventListener("click", function() {
+        let audio = document.getElementById("bgm");
+        audio.play();
+    });
+
+    // 计算你们在一起的天数
+    const startDate = new Date("2025-09-04");
+    const today = new Date();
+    const diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+
+    // 插入文字
+    document.body.innerHTML += `
+        <div class="center-text">
+            亲爱的宝宝：<br>
+            今天是我们在一起的<br><span class="day">${diff} 天</span><br>
+            很幸运遇见你，很幸福拥有你。
+        </div>
+    `;
+
+    // 生成飘落爱心
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+        heart.style.opacity = Math.random();
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
